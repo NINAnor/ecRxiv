@@ -8,7 +8,7 @@ indicatorName:
   - Vegetation indicator for mowing/grazing
 verbatimName: 
   - Vegetasjonsindikator for beite eller slått # the indicator name that us used in the native language
-folderName: NO_FUXX_001 
+folderName: NO_FUXX_00X 
 country: Norway
 continent: Europe
 ECT: A1 - Physical State characteristics
@@ -30,7 +30,7 @@ yearLastUpdate: 2026
 status: complete 
 Version: '0.1.0'
 VersionComment: 'all datasets have been cached, and data cleaning and processing have been outsourced to process-specific scripts.'
-url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/NO_FUXX_001
+url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/NO_FUXX_00X
 Normalised: Yes # Yes or no depending on whether the metric has been normliased or not.
 SpatialAggregationPathway: '[Scale-Trun.-Trans.] - Aggregate (zero-one inflated beta-regression)'
 Precision: 95% confidence intervals for the true value of the spatially aggregated indicator values derived from the beta-regression standard errors. # What kind of quantitative unceratinties are reported alongside the point estimates. Can be either inferrential (i.e. bootstrapped confidence intervals or standard errors) or descriptive (variation, standard deviation or percentiles from the distribution of the raw indicator values).
@@ -117,16 +117,14 @@ pull<-dplyr::pull
 library(arrow)
 library(gt)
 knitr::opts_chunk$set(echo = TRUE)
-
 here::i_am("R/NO_FUBS_001.qmd")
-source(here("R/functions.R"))
-
 ```
 
 ```{r source}
 #| echo: false
 #| cache: false
 source(here::here("_common.R"))
+source(here("R/helpers/functions.R"))
 ```
 
 
@@ -406,7 +404,7 @@ wfo_backbone <- read_rds("P:/41201785_okologisk_tilstand_2022_2023/data/WFO_back
 ```
 
 ```{r source_species_dictionary, eval=TRUE}
-source(paste0(here(), "/R/species_dictionary.R"))
+source(here("R/helpers/species_dictionary.R"))
 ```
 
 
@@ -474,7 +472,7 @@ GRUK_variables <- read_rds(paste0(here::here(), "/data/cache/GRUK_variables.RDS"
 
 ```
 
-### 7.6 Dataset F
+### 7.6 Dataset F - ASO
 Import ASO data
 
 ```{r, eval = F, echo = T}
@@ -520,26 +518,25 @@ Spatial unit summary:
 
 
 ```{r spatial_data, warnings = FALSE, eval=FALSE}
-source(here::here("R/spatial_data.R"))
-
+source(here::here("R/helpers/spatial_data.R"))
 ```
 
 
 ```{r dataHandling, warning=F, message=F, results='hide', eval = FALSE} 
 # 2.0 Plant indicator data
-source(here::here("R/cleaning_tyler.R"))
+source(here::here("R/helpers/cleaning_tyler.R"))
 
 # 2.1 GRUK data
-source(here::here("R/cleaning_gruk.R"))
+source(here::here("R/helpers/cleaning_gruk.R"))
 
 # 2.2 ASO
-source(here::here("R/cleaning_aso.R"))
+source(here::here("R/helpers/cleaning_aso.R"))
 
 #### 2.3 ANO monitoring data
-source(here::here("R/cleaning_ano.R"))
+source(here::here("R/helpers/cleaning_ano.R"))
 
 # 2.4 NiN species data
-source(here::here("R/cleaning_nin.R"))
+source(here::here("R/helpers/cleaning_nin.R"))
 
 
 rm(wfo_backbone)
@@ -590,7 +587,7 @@ indBoot.freq
 - the abundance of the re-sampled species may vary (see bootstrap function for details)
 
 ```{r boot2, eval = F}
-source(here::here("R/bootstrapping.R"))
+source(here::here("R/helpers/bootstrapping.R"))
 
 ```
 
@@ -615,7 +612,7 @@ Next, we need to derive scaling values from these bootstrap-lists (the columns) 
 
 
 ```{r scalingValues, attr.output='style="max-height: 300px;"', results='hide', eval=FALSE}
-source(here::here("R/scaling.R"))
+source(here::here("R/helpers/scaling.R"))
 
 # every NiN-type is represented by one 'generalisert artsliste'
 # some NiN-types are represented by two such species lists
@@ -626,7 +623,7 @@ source(here::here("R/scaling.R"))
 
 We then merge the cleaned and scaled datasets for the test data.
 ```{r merging datasets, eval=FALSE}
-source(here::here("R/merge_datasets.R"))
+source(here::here("R/helpers/merge_datasets.R"))
 
 ```
 
