@@ -1,49 +1,34 @@
 ---
 title: "Connected low-infrastructure open-lowland habitat"
 subtitle: |
-  NO_CONN_004 (Open-lowland)  
-# delete the line with the second indicatorID (line 5) 
-# if it's not relevant for you.
-# In the parentheses you can add a word to distinguish multiple indicators 
-# from each other, for example the ecosystem type that they cover
+  NO_CONN_004 [Open-lowland]  
 indicatorID: 
   - NO_CONN_004
-# If you are presenting multiple indicators, and have multiple 
-# indicator IDs, then add them as a list here, and make sure you add
-# the same number of list entries, 
-# and in the same order that corresponds to the indicator IDs,  
-# to the meta data fields where the indicators differ. 
-# For example, if the indicators cover different ecosystem types, 
-# add the ecosystems as a list under 'Ecosystems', but if they are in the
-# same realm, same country etc., then you only need to write the realm and
-# country once. 
 indicatorName: 
-  - Connected low-infrastructure open-lowland habitat # add more by adding another line starting '-'
+  - Connected low-infrastructure open-lowland habitat 
 verbatimName: 
-  - Strukturell konnektivitet og arealbruksintensitet  # the indicator name that us used in the native language
-folderName: XXX_YYY_ZZZ # Leave to be filled out by ecRxiv during typesetting (name of the folder under 'indicators/'). 
-# If it's a single indicator being reported, the folder name should be the same as the indicatorID. 
-# If there are multiple ID's then the folder name could look something like XX_YYY_ZZZ-ÃÂÃ.
+  - Strukturell konnektivitet og arealbruksintensitet  
+folderName: NO_CONN_004
 country: Norway
 continent: Europe
-ECT: C1 - Landscape and seascape characteristics # e.g. A2 - Chemical State characteristics
-Realm: # Please copy and paste Realms, Biomes and Ecostsem names from here: https://github.com/NINAnor/ecRxiv/wiki#ecosystem-typology 
-  - Terrestrial (T) # e.g. Freshwater (F)
+ECT: C1 - Landscape and seascape characteristics 
+Realm: 
+  - Terrestrial (T) 
 Biome: 
-  - T4 Savannas and grasslands biome # e.g. F1 Rivers and streams biome
+  - T3 Shrublands and shrubby woodlands biome
+  - T4 Savannas and grasslands biome 
 Ecosystem: 
-  - T4.5 Temperate grasslands # e.g. F1.3 Freeze-thaw streams
-verbatimEcosystem: Ãpen lavland # add name of the ecosystem or naturetype according to any relevant local or national typology. E.g. fjell, skog, ... 
-yearAdded: 2026 # the year when the indicator was first submitted to ecRxiv
+  - ''
+verbatimEcosystem: Ãpent lavland 
+yearAdded: 2026 
 yearLastUpdate: 2026
-status: incomplete # options are complete, incomplete, or deprecated
-Version: "0.1.0" # See wiki page: https://github.com/NINAnor/ecRxiv/wiki#versioning
-VersionComment: First draft # Describe briefly how this version differs from earlier versions 
-url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/XX_YYYY_ZZZ
-# To be filled out by ecRxiv during the typesetting, when they will replace XX_YYYY_ZZ with the name of the root folder for the current indicator(s). It should be the same as the indicatorID, but if there are more indicator IDs presented in the same folder, the folder name might be different, e.g. XX_YYYY_AAA-BBB 
-Normalised: Yes # Yes or no depending on whether the metric has been normliased or not.
-SpatialAggregationPathway: Aggregate - Transform - Scale # e.g. Scale - Transform - Aggregate (length-weighted arithmetic mean) - Truncate
-Precision: Not available #Describe the precition metric you have used. Precision may be reported either as variation among observed values (e.g. standard deviation, variance, range, interquartile range) or as uncertainty around an estimated value (e.g. standard error, confidence interval, credible interval). 
+status: complete 
+Version: "0.1.0" 
+VersionComment: First draft 
+url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/NO_CONN_004
+Normalised: Yes
+SpatialAggregationPathway: Aggregate - Transform - Scale 
+Precision: Not available 
 format: 
   html:
     embed-resources: true
@@ -68,17 +53,16 @@ author:
       - ref: myID               # To reuse affiliations reference the id like this
 AuthorList: Van Moorter, B. and Töpper, J.P. and Panzacchi, M.  
 date: November 27, 2026 # Enter date
-data_availability: gold
+data_availability: bronze
 code_reproducibility: bronze
 open_science_badge: bronze
 callout-icon: false
 lightbox: true
-css: ../../../style.css
 code-links:
-      - text: Add a review
-        icon: github
-        href: https://github.com/NINAnor/ecRxiv
-hide: TRUE # Change to FALSE
+  - text: Add a review (right click and open in new window)
+    icon: github
+    href: https://github.com/NINAnor/ecRxiv/issues/new?template=feedback-or-comments.yml
+hide: FALSE 
 bibliography: references.bib
 codeReviewers:
   - name: Aud H. Halbritter
@@ -88,6 +72,13 @@ codeReviewers:
         name: University of Bergen
     reviewType: code review
     github: audhalbritter
+  - name: Anders Kolstad
+    email: anders.kolstadr@nina.no
+    affiliations:
+      - id: nina
+        name: NINA
+    reviewType: Typesetting
+    github: anders-kolstad
 ---
 
 <!--# This is a template for how to document the indicator analyses. Make sure also to not change the order, or modify, the headers, unless you really need to. This is because it easier to read if all the indicators are presented using the same layout. If there is one header where you don't have anything to write, just leave the header as is, and don't write anything below it. If you are providing code, be careful to annotate and comment on every step in the analysis. Before starting it is recommended to fill in as much as you can in the metadata file. This file will populate the initial table in your output.-->
@@ -116,7 +107,8 @@ knitr::opts_chunk$set(echo = TRUE)
 library(terra)
 library(ggplot2)
 library(viridis)
-
+here::i_am("R/NO_CONN_004.qmd")
+source("paths.R")
 ```
 
 <!--# The following parts are autogenerated. Do not edit. -->
@@ -126,6 +118,19 @@ library(viridis)
 #| echo: false
 #| cache: false
 source(here::here("_common.R"))
+```
+
+```{r reviewers}
+#| echo: false
+#| results: asis
+if (!is.null(yaml_data$codeReviewers)) {
+  reviewers <- purrr::map_chr(yaml_data$codeReviewers, "name")
+  htmltools::HTML(paste0(
+    '<div id="title-block-header" class="quarto-title-block default"><div class="quarto-title-meta"><div><div class="quarto-title-meta-heading">Reviewed by</div><div class="quarto-title-meta-contents">',
+    paste(reviewers, collapse = "; "),
+    '</div></div></div></div>'
+  ))
+}
 ```
 
 ::: {layout-ncol="6"}
@@ -165,7 +170,7 @@ license_badge()
 ::: 
  
 
-> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID(s): ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
+> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID: ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
 
 
 
@@ -204,6 +209,7 @@ meta |>
 
 <!--# Update this logg with short messages for each update -->
 - 09 Nov. 2026 - Original PR
+- 30 Nov. 2026 - Published
 :::
 
 
@@ -402,22 +408,20 @@ Quantitative uncertainty is not yet reported. The uncertainties from input data 
 
 ## 6. References
 
-<!--# You can add references manually or use a citation manager and add intext citations as with crossreferencing and hyperlinks. See https://quarto.org/docs/authoring/footnotes-and-citations.html -->
+::: {#refs}
+:::
 
 ## 7. Import and prepare datasets
 
 <!--# All the data import and preparation should be done in this chapter, before the analysis chapter. As a minimum, add code for importing data, and describe or show the data structure. You may also explain certain variables, what they represent, and their distributions -->
 
 ```{r}
-#| echo: false
+#| echo: true
 #| warning: false
 #| message: false
 #| results: 'hide'
 
-library(here)
-library(terra)
 terra::terraOptions(progress = 0)
-library(sf)
 
 write_rasters <- F
 
