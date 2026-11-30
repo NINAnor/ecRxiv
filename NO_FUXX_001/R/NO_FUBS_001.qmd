@@ -8,9 +8,7 @@ indicatorName:
   - Vegetation indicator for mowing/grazing
 verbatimName: 
   - Vegetasjonsindikator for beite eller slått # the indicator name that us used in the native language
-folderName: NO_FUBS_001 # Leave to be filled out by ecRxiv during typesetting (name of the folder under 'indicators/'). 
-# If it's a single indicator being reported, the folder name should be the same as the indicatorID. 
-# If there are multiple ID's then the folder name could look something like XX_YYY_ZZZ-ÅÅÅ.
+folderName: NO_FUBS_001 
 country: Norway
 continent: Europe
 ECT: A1 - Physical State characteristics
@@ -26,15 +24,15 @@ Ecosystem:
   - T3.2 Seas dry temp shrublands
   - T7.5 Semi-natural old fields
 VerbatimEcosystem:
-  - åpen lavland
+  - åpent lavland
 yearAdded: 2026
 yearLastUpdate: 2026
-status: complete # options are complete, incomplete, or deprecated
-Version: "0.1.0" # See wiki page: https://github.com/NINAnor/ecRxiv/wiki#versioning
-VersionComment: all datasets have been cached, and data cleaning and processing have been outsourced to process-specific scripts
+status: complete 
+Version: '0.1.0'
+VersionComment: 'all datasets have been cached, and data cleaning and processing have been outsourced to process-specific scripts.'
 url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/NO_FUBS_001
 Normalised: Yes # Yes or no depending on whether the metric has been normliased or not.
-SpatialAggregationPathway: Scale/Truncate - Aggregate (zero-one inflated beta-regression) 
+SpatialAggregationPathway: '[Scale-Trun.-Trans.] - Aggregate (zero-one inflated beta-regression)'
 Precision: 95% confidence intervals for the true value of the spatially aggregated indicator values derived from the beta-regression standard errors. # What kind of quantitative unceratinties are reported alongside the point estimates. Can be either inferrential (i.e. bootstrapped confidence intervals or standard errors) or descriptive (variation, standard deviation or percentiles from the distribution of the raw indicator values).
 format: 
   html:
@@ -63,9 +61,9 @@ open_science_badge: silver
 callout-icon: false
 lightbox: true
 code-links:
-      - text: Add a review
+      - text: Add a review (right click and open in new window)
         icon: github
-        href: https://github.com/NINAnor/ecRxiv
+        href:  https://github.com/NINAnor/ecRxiv/issues/new?template=feedback-or-comments.yml 
 hide: FALSE 
 bibliography: references.bib
 codeReviewers:
@@ -120,7 +118,8 @@ library(arrow)
 library(gt)
 knitr::opts_chunk$set(echo = TRUE)
 
-source(paste0(here(), "/R/functions.R"))
+here::i_am("R/NO_FUBS_001.qmd")
+source(here("R/functions.R"))
 
 ```
 
@@ -194,7 +193,7 @@ license_badge()
 ::: 
   
   
-> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID(s): ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
+> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID: ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
 
 
 ::: {.callout-tip collapse="true"}
@@ -233,7 +232,8 @@ meta |>
 ## Log
 
 <!--# Update this logg with short messages for each update -->
-20.11.2026 Updated vegetation indicator code for open lowlands: modernized code; combining AN, ASO, and GRUK
+- 20.11.2026 Updated vegetation indicator code for open lowlands: modernized code; combining AN, ASO, and GRUK
+- 30.11.2026 Published
 
 :::
   
@@ -255,9 +255,7 @@ Values decreasing toward zero reflect a shift in species composition and communi
 
 4. **Results and development needs**: 
 The functional plant community indicator for grazing/mowing in Norway is 0.64 with 95% CI of 0.63-0.66, which means that the condition for this indicator is significantly higher than 0.6, the threshold for good ecological condition, though very close to the threshold. Deviations towards lower and higher grazing/mowing values are balanced, which means that deviations occur in both directions, indicating plant community composition shifts towards too little and too high grazing/mowing in all regions. The results are consistent for semi-natural types in both ANO and ASO.
-
 To improve this indicator in the future, the perhaps most pressing issue is to regionalise the generalised species list, as currently they have a bias towards southern and eastern Norway. The indicator values also need validation against independent datasets.
-
 Access to further years of data for the ASO monitoring scheme would strengthen its temporal and spatial representation, and thus the indicator's robustness.
 
 
@@ -267,10 +265,10 @@ Access to further years of data for the ASO monitoring scheme would strengthen i
 We use three types of data for building functional plant community indicators for ecological condition:
   
 - as observation data  we use plant community data from the ANO monitoring scheme (cf. Tingstad et al. 2019), the ASO monitoring scheme (Bär et al. 2025), and the GRUK monitoring scheme (Evju and Vang 2026).
-  - as reference data we use generalized species lists from the Norwegian categorization system for eco-diversity (NiN) (Halvorsen et al. 2020)
+- as reference data we use generalized species lists from the Norwegian categorization system for eco-diversity (NiN) (Halvorsen et al. 2020)
 - Swedish functional plant indicator data from Tyler et al. (2021) and indicator values for plant strategies from Grime (1974)
 
-For details see point 7 below.
+For details see @sec-import.
 
 ### 2.1 Spatial and temporal resolution and extent
 The ANO monitoring data available now represent one cycle of sampling from 2019-2024 comprising ca. 1000 sites across Norway.
@@ -289,8 +287,6 @@ ASO is structured using a nested design consisting of ASO areas (10x10 km), ASO 
 
 ### 2.3 Original units
 Abundance data for vascular plants in ANO is given as % cover within a 1 m^2^ sample quadrat, and within a 0.5 x 0.5 m sample quadrat for GRUK. This is transformed to relative abundance data per quadrat. Each ANO and GRUK quadrat is classified to its respective ecosystem type according to ‘Nature in Norway’ (NiN; <https://artsdatabanken.no/NiN>). Species diversity in ASO was recorded using cover and frequency classes (cf. modified measurement scale A7 for NiN2). Environmental indicator values from Tyler et al. (2021) are given on an ordinal scale from 1 (lowest affinity to the respective variable) to n (highest affinity to the respective variable), the number of levels (n) varying between environmental indicators.
-
-
 
 
 ### 2.4 Instructions for citing, using and accessing data
@@ -383,14 +379,14 @@ Tyler, T., Herbertsson, L., Olofsson, J., & Olsson, P. A. 2021. Ecological indic
 Ullerud HA, Bryn A, Halvorsen R, Hemsing LØ. Consistency in land-cover mapping: Influence of field workers, spatial scale and classification system. Appl Veg Sci. 2018; 21: 278–288. https://doi.org/10.1111/avsc.12368
 
 
-## 7. Import and prepare datasets
+## 7. Import and prepare datasets {#sec-import}
 
 <!--# All the data import and preparation should be done in this chapter, before the analysis chapter. As a minimum, add code for importing data, and describe or show the data structure. You may also explain certain variables, what they represent, and their distributions -->
 
 The datasets used in the indicator calculation undergo several cleaning and processing steps before they can be integrated into the analysis pipeline. The resulting cleaned and processed datasets have been cached; the indicators have been calculated on the cached version of the data. Please refer to @sec-cleaning for further details.
 
 
-### 7.1 Dataset A
+### 7.1 Dataset A - WFO plant list backbone
 Download and load the WFO plant list backbone from Zenodo:
 ```{r}
 #| eval: false
@@ -414,7 +410,7 @@ source(paste0(here(), "/R/species_dictionary.R"))
 ```
 
 
-### 7.2. Dataset B
+### 7.2. Dataset B - Trait data
 Import plant functional trait values from Tyler et al. (2021):
 ```{r, eval=FALSE}
 tyler_indicators <- read_rds(paste0(here(), "/data/cache/tyler_indicators.RDS"))
@@ -424,7 +420,7 @@ tyler_indicators <- read_rds(paste0(here(), "/data/cache/tyler_indicators.RDS"))
 The Swedish plant indicator values dataset published by Tyler et al. (2021) contains a large collection of plant indicators based on the Swedish flora, which is well representative of the Norwegian flora as well. From this set, we use indicator data for mowing and grazing as this is thought to be subject to potential change due to ongoing pressures in the respective ecosystems (see details above under 3.4 'Impact factors').
 
 
-### 7.3. Dataset C
+### 7.3. Dataset C - Reference data from NiN
 Import Reference data from NiN:
 ```{r}
 
@@ -434,7 +430,7 @@ nin_sp_ind <- read_rds(paste0(here::here(), "/data/cache/nin_sp_ind.RDS"))
 The generalized species lists underlying the ecosystem categorization in NiN (Halvorsen et al. 2020) represent expert-compiled species lists based on empirical evidence from the literature and expert knowledge of the systems and their species. In these lists, every species is assigned an abundance value on a 6-step scale, with each step representing a range for the ‘expected combination of frequency and cover’ of occurrence:
 
 ```{r}
-#| echo: false
+#| echo: true
 #| tbl-cap: "NiN abundance scale for generalized species lists (expected combination of frequency and cover), and the simplified values used in this analysis."
 tibble::tibble(
   Step = 1:6,
@@ -455,11 +451,11 @@ tibble::tibble(
 
 For the purpose of this project, these steps are simplified to maximum expected combination of frequency and cover, whereby steps 4 & 5 are assigned 0.6 and 0.8, respectively, in order to distinguish between them.
   
-### 7.4 Dataset D
+### 7.4 Dataset D - ANO
 Import ANO testing data:
 First, download from  Miljødirektoratet (downloaded spring 2026). Then upload from local storage.
 The geodatabase contains several layers; 'ANO_SurveyPoint' contains site and point data including alien plant species cover.
-```{r, eval = T, echo = F}
+```{r, eval = T, echo = T}
 
 ANO_species_ind <- read_rds(paste0(here::here(), "/data/cache/ANO_species_ind.RDS"))
 ano_all <- read_rds(paste0(here::here(), "/data/cache/ano_geo.RDS"))
@@ -469,9 +465,9 @@ ano_all <- read_rds(paste0(here::here(), "/data/cache/ano_geo.RDS"))
 
 
 
-### 7.5 Dataset E
+### 7.5 Dataset E - GRUK
 Import GRUK data
-```{r, eval = FALSE, echo = F}
+```{r, eval = FALSE, echo = T}
 
 GRUK_species_ind <- read_rds(paste0(here::here(), "/data/cache/GRUK_species_ind.RDS"))
 GRUK_variables <- read_rds(paste0(here::here(), "/data/cache/GRUK_variables.RDS"))
@@ -481,7 +477,7 @@ GRUK_variables <- read_rds(paste0(here::here(), "/data/cache/GRUK_variables.RDS"
 ### 7.6 Dataset F
 Import ASO data
 
-```{r, eval = F, echo = F}
+```{r, eval = F, echo = T}
 
 ASO_species_ind <- read_rds(paste0(here::here(), "/data/cache/ASO_species_ind.RDS"))
 ASO_all <- read_rds(paste0(here::here(), "/data/cache/ASO_all.RDS"))
@@ -515,16 +511,7 @@ Spatial unit summary:
 
 ## 9. Analyses {#sec-analyses}
 
-<!--# 
-  
-Use this header for documenting the analyses. Put code in separate code chunks, and annotate the code in between using normal text (i.e. between the chunks, and try to avoid too many hashed out comments inside the code chunks). Add subheaders as needed. 
 
-Code folding is activated, meaning the code will be hidden by default in the html (one can click to expand it).
-
-Caching is also activated (from the top YAML), meaning that rendering to html will be quicker the second time you do it. This will create a folder inside you project folder (called INDICATORID_cache). Sometimes caching created problems because some operations are not rerun when they should be rerun. Try deleting the cash folder and try again.
-
--->
-  
 ### Data cleaning and processing {#sec-cleaning}
 - Checking for errors
 - Checking species nomenclature in the different species lists to make species and indicator data possible to merge
@@ -533,26 +520,26 @@ Caching is also activated (from the top YAML), meaning that rendering to html wi
 
 
 ```{r spatial_data, warnings = FALSE, eval=FALSE}
-source(paste0(here::here(), "/R/spatial_data.R"))
+source(here::here("R/spatial_data.R"))
 
 ```
 
 
 ```{r dataHandling, warning=F, message=F, results='hide', eval = FALSE} 
 # 2.0 Plant indicator data
-source(paste0(here::here(), "/R/cleaning_tyler.R"))
+source(here::here("R/cleaning_tyler.R"))
 
 # 2.1 GRUK data
-source(paste0(here::here(), "/R/cleaning_gruk.R"))
+source(here::here("R/cleaning_gruk.R"))
 
 # 2.2 ASO
-source(paste0(here::here(), "/R/cleaning_aso.R"))
+source(here::here("R/cleaning_aso.R"))
 
 #### 2.3 ANO monitoring data
-source(paste0(here::here(), "/R/cleaning_ano.R"))
+source(here::here("R/cleaning_ano.R"))
 
 # 2.4 NiN species data
-source(paste0(here::here(), "/R/cleaning_nin.R"))
+source(here::here("R/cleaning_nin.R"))
 
 
 rm(wfo_backbone)
@@ -562,13 +549,13 @@ rm(wfo_backbone)
 This leaves us with the monitoring data including plant indicators (ano_all, gruk_all, aso_all) and the reference data including plant indicators (nin_sp_ind):
   
   <!-- Print head of data set with horizontal scrolling -->
-```{r ano-sp-tab, echo=F}
+```{r ano-sp-tab, echo=T}
 head(ANO_species_ind) |>
   kable("html",caption = "Species occurrence data set for ANO with attached plant trait data.") |> 
   kable_styling("striped") |> scroll_box(width = "100%")
 ```
 
-```{r open_lowlands_seminatural-ref-data-tab, echo=FALSE}
+```{r open_lowlands_seminatural-ref-data-tab, echo=TRUE}
 head(nin_sp_ind) |> 
   kable("html", caption = "Reference data set for semi-natural ecosystems") |> 
   kable_styling("striped") |> scroll_box(width = "100%")
@@ -603,13 +590,13 @@ indBoot.freq
 - the abundance of the re-sampled species may vary (see bootstrap function for details)
 
 ```{r boot2, eval = F}
-source(paste0(here::here(), "/R/bootstrapping.R"))
+source(here::here("R/bootstrapping.R"))
 
 ```
 
-```{r, include = F}
+```{r, include = T}
 # Data from cache
-lowland_ref_cov <- read_rds(paste0(here::here(), "/data/cache/lowland_ref_cov.RDS"))
+lowland_ref_cov <- read_rds(here::here("data/cache/lowland_ref_cov.RDS"))
 ```
 
 ```{r}
@@ -628,7 +615,7 @@ Next, we need to derive scaling values from these bootstrap-lists (the columns) 
 
 
 ```{r scalingValues, attr.output='style="max-height: 300px;"', results='hide', eval=FALSE}
-source(paste0(here::here(), "/R/scaling.R"))
+source(here::here("R/scaling.R"))
 
 # every NiN-type is represented by one 'generalisert artsliste'
 # some NiN-types are represented by two such species lists
@@ -639,7 +626,7 @@ source(paste0(here::here(), "/R/scaling.R"))
 
 We then merge the cleaned and scaled datasets for the test data.
 ```{r merging datasets, eval=FALSE}
-source(paste0(here::here(), "/R/merge_datasets.R"))
+source(here::here("R/merge_datasets.R"))
 
 ```
 
@@ -930,7 +917,7 @@ NO_FUBS_001_table <- tibble(
     as.vector(table(Grazing_mowing1_re$frame$region))
   )
 )
-NO_FUBS_001_table
+gt::gt(NO_FUBS_001_table)
 
 #write.table(
 #    NO_FUBS_001_table,
@@ -1036,8 +1023,12 @@ NO_FUBS_001_boot_table <- mu |>
   ) |>
   unite(col = "95% CI", c(low, high), sep = " - ")
 
-NO_FUBS_001_boot_table
+gt::gt(NO_FUBS_001_boot_table)
 
+```
+
+```{r}
+#| eval: false
 NO_FUBS_001_boot_table|>
   write.table(
     file = paste0(here(), "/results/NO_FUBS_001_boot_table.txt"),
