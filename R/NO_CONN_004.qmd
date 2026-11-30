@@ -1,49 +1,34 @@
 ---
 title: "Connected low-infrastructure open-lowland habitat"
 subtitle: |
-  NO_CONN_004 (Open-lowland)  
-# delete the line with the second indicatorID (line 5) 
-# if it's not relevant for you.
-# In the parentheses you can add a word to distinguish multiple indicators 
-# from each other, for example the ecosystem type that they cover
+  NO_CONN_004 [Open-lowland]  
 indicatorID: 
   - NO_CONN_004
-# If you are presenting multiple indicators, and have multiple 
-# indicator IDs, then add them as a list here, and make sure you add
-# the same number of list entries, 
-# and in the same order that corresponds to the indicator IDs,  
-# to the meta data fields where the indicators differ. 
-# For example, if the indicators cover different ecosystem types, 
-# add the ecosystems as a list under 'Ecosystems', but if they are in the
-# same realm, same country etc., then you only need to write the realm and
-# country once. 
 indicatorName: 
-  - Connected low-infrastructure open-lowland habitat # add more by adding another line starting '-'
+  - Connected low-infrastructure open-lowland habitat 
 verbatimName: 
-  - Strukturell konnektivitet og arealbruksintensitet  # the indicator name that us used in the native language
-folderName: XXX_YYY_ZZZ # Leave to be filled out by ecRxiv during typesetting (name of the folder under 'indicators/'). 
-# If it's a single indicator being reported, the folder name should be the same as the indicatorID. 
-# If there are multiple ID's then the folder name could look something like XX_YYY_ZZZ-ÃÂÃ.
+  - Strukturell konnektivitet og arealbruksintensitet  
+folderName: NO_CONN_004
 country: Norway
 continent: Europe
-ECT: C1 - Landscape and seascape characteristics # e.g. A2 - Chemical State characteristics
-Realm: # Please copy and paste Realms, Biomes and Ecostsem names from here: https://github.com/NINAnor/ecRxiv/wiki#ecosystem-typology 
-  - Terrestrial (T) # e.g. Freshwater (F)
+ECT: C1 - Landscape and seascape characteristics 
+Realm: 
+  - Terrestrial (T) 
 Biome: 
-  - T4 Savannas and grasslands biome # e.g. F1 Rivers and streams biome
+  - T3 Shrublands and shrubby woodlands biome
+  - T4 Savannas and grasslands biome 
 Ecosystem: 
-  - T4.5 Temperate grasslands # e.g. F1.3 Freeze-thaw streams
-verbatimEcosystem: Ãpen lavland # add name of the ecosystem or naturetype according to any relevant local or national typology. E.g. fjell, skog, ... 
-yearAdded: 2026 # the year when the indicator was first submitted to ecRxiv
+  - ''
+verbatimEcosystem: Ãpent lavland 
+yearAdded: 2026 
 yearLastUpdate: 2026
-status: incomplete # options are complete, incomplete, or deprecated
-Version: "0.1.0" # See wiki page: https://github.com/NINAnor/ecRxiv/wiki#versioning
-VersionComment: First draft # Describe briefly how this version differs from earlier versions 
-url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/XX_YYYY_ZZZ
-# To be filled out by ecRxiv during the typesetting, when they will replace XX_YYYY_ZZ with the name of the root folder for the current indicator(s). It should be the same as the indicatorID, but if there are more indicator IDs presented in the same folder, the folder name might be different, e.g. XX_YYYY_AAA-BBB 
-Normalised: Yes # Yes or no depending on whether the metric has been normliased or not.
-SpatialAggregationPathway: Aggregate - Transform - Scale # e.g. Scale - Transform - Aggregate (length-weighted arithmetic mean) - Truncate
-Precision: Not available #Describe the precition metric you have used. Precision may be reported either as variation among observed values (e.g. standard deviation, variance, range, interquartile range) or as uncertainty around an estimated value (e.g. standard error, confidence interval, credible interval). 
+status: complete 
+Version: "0.1.0" 
+VersionComment: First draft 
+url: https://github.com/NINAnor/ecRxiv/tree/main/indicators/NO_CONN_004
+Normalised: Yes
+SpatialAggregationPathway: Aggregate - Transform - Scale 
+Precision: Not available 
 format: 
   html:
     embed-resources: true
@@ -68,17 +53,16 @@ author:
       - ref: myID               # To reuse affiliations reference the id like this
 AuthorList: Van Moorter, B. and Töpper, J.P. and Panzacchi, M.  
 date: November 27, 2026 # Enter date
-data_availability: gold
+data_availability: bronze
 code_reproducibility: bronze
 open_science_badge: bronze
 callout-icon: false
 lightbox: true
-css: ../../../style.css
 code-links:
-      - text: Add a review
-        icon: github
-        href: https://github.com/NINAnor/ecRxiv
-hide: TRUE # Change to FALSE
+  - text: Add a review (right click and open in new window)
+    icon: github
+    href: https://github.com/NINAnor/ecRxiv/issues/new?template=feedback-or-comments.yml
+hide: FALSE 
 bibliography: references.bib
 codeReviewers:
   - name: Aud H. Halbritter
@@ -116,7 +100,8 @@ knitr::opts_chunk$set(echo = TRUE)
 library(terra)
 library(ggplot2)
 library(viridis)
-
+library(sf)
+here::i_am("R/NO_CONN_004.qmd")
 ```
 
 <!--# The following parts are autogenerated. Do not edit. -->
@@ -126,6 +111,21 @@ library(viridis)
 #| echo: false
 #| cache: false
 source(here::here("_common.R"))
+source(here::here("R/paths.R"))
+
+```
+
+```{r reviewers}
+#| echo: false
+#| results: asis
+if (!is.null(yaml_data$codeReviewers)) {
+  reviewers <- purrr::map_chr(yaml_data$codeReviewers, "name")
+  htmltools::HTML(paste0(
+    '<div id="title-block-header" class="quarto-title-block default"><div class="quarto-title-meta"><div><div class="quarto-title-meta-heading">Reviewed by</div><div class="quarto-title-meta-contents">',
+    paste(reviewers, collapse = "; "),
+    '</div></div></div></div>'
+  ))
+}
 ```
 
 ::: {layout-ncol="6"}
@@ -165,7 +165,7 @@ license_badge()
 ::: 
  
 
-> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID(s): ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
+> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID: ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
 
 
 
@@ -204,6 +204,7 @@ meta |>
 
 <!--# Update this logg with short messages for each update -->
 - 09 Nov. 2026 - Original PR
+- 30 Nov. 2026 - Published
 :::
 
 
@@ -212,10 +213,6 @@ meta |>
 <!--# Document you work below.  -->
 
 ## 1. Summary
-
-<!--# 
-With a maximum of 300 words, describe the indicator in general terms as you would to a non-expert. Think of this as a kind of common language summary. Follow the four numbers sub-headers below. under point 2, it is possible under  include a bullet point list of the specific steps in the workflow. 
- -->
 
 1. **Background and rationale**:
 <!-- What does the metric represent? Why is this relevant for describing ecosystem condition in this ecosystem?
@@ -314,31 +311,17 @@ While the source data are publicly available (see above), this document takes th
 
 ### 3.1 Ecosystem Condition Typology Class (ECT)
 
-<!--# Describe the rationale for assigning the indicator to the ECT class. See https://oneecosystem.pensoft.net/article/58218/
-This doesnt need to be very long. Maybe just a single sentence. -->
 
 C1 - Landscape and seascape characteristics. This indicator fits here because it describes spatial and structural properties of the open-lowland landscape, specifically how open-lowland habitat is connected when human infrastructure footprint and permeability are taken into account.
-
-<!--#
-### 3.1.1 Other condition typologies
-
- Optional: Add text about other standards or typologies, such as alternative national condition typologies, and how the indicator relates to these -->
 
 
 ### 3.2 Ecosystem condition characteristic
 
-<!--# 
-
-Describe the ecosystem condition characteristic represented in the indicator. See 10.3897/oneeco.6.e58218 for information on what these characteristics might be.
-For example, and indicator called 'Trenching in mires' could be made to represent an ecosystem characteristic 'Intact hydrology'. The term 'characteristic' is used similar to the term 'criteria' in Multiple Criteria Decision Making.  
-
--->
 
 Landscape-level abundance and connectivity of open-lowland habitat with low human infrastructure footprint.
 
 ### 3.3 Collinearities with other indicators
 
-<!--# Describe known collinearities with other metrics (indicators or variables) that could become problematic if they were also included in the same Ecosystem Condition Assessment as the indicator described here. -->
 
 The indicator is expected to be collinear with indicators based directly on land-use intensity, infrastructure density, built-up area, road density or other human-footprint metrics. It may also partly overlap with other indicators of connected open-lowland habitat based on somewhat different representations of structural or functional connectivity.
 
@@ -351,46 +334,29 @@ The main anthropogenic impact factor is land-use intensity in and around open-lo
 
 ### 3.5 Spatial aggregation
 
-<!-- Describe in word the same aggregation pathway presented in the top yaml (the metadata). If you have scaled against the reference value, it is especially important to know if you did any avergaing or summations etc. beforehand. An example text for a rather simple case could be: "The variable is scaled at the initial polygon level and the point estimate is a area-weighted arithmetic mean of all polygins. There is no transformation, and truncation is not needed as the indicator becomes naturally bound between 0 and 1".  -->
-
 The 'connected habitat' raster is aggregated at the different administrative levels (e.g. municipal, county, national) -- **aggregation**. These aggregated values are square-root transformed to obtain the 'equivalent connected habitat/area' [ECH; @saura2011network; @vanmoorter2023habitat] for the different administrative units -- **transformation**. The ECH is then normalized on a 0-1 scale using the ECH from the reference condition -- **scaling**.
 
 ## 4. Reference condition and levels
 
 ### 4.1 Reference condition
 
-<!--# Define the reference condition (or refer to where it is defined). Note the distinction between reference condition and reference levels 10.3897/oneeco.5.e58216  -->
 
 The reference condition is the current mapped open-lowland landscape with land-use intensity set to zero. Open-lowland extent is held constant. The reference condition therefore represents the connected habitat expected if the mapped open-lowland landscape was not reduced by the human-footprint effect represented by LUI [see: @bjoerkvoll2025report]. Since historical land changes are not accounted for, the anthropogenic ecosystem classes agricultural areas and built-up areas are treated the same way as other land-based ecosystem classes in the reference condition.
 
 ### 4.2 Reference levels
 
-<!--# 
-
-If relevant (i.e. if you have normalised a variable), describe the reference levels used to normalise the variable. 
-
-Use the terminology where X~0~ refers to the reference level (the variable value) denoting the worst possible condition; X~100~denotes the optimum or best possible condition; and X~*n*~, where in is between 0 and 100, denotes any other anchoring points linking the variable scale to the indicator scale (e.g. the threshold value between good and bad condition X~60^). 
-
-Why was the current option chosen and how were the reference levels quantified? If the reference values are calculated as part of the analyses further down, please repeat the main information here.
-
- -->
 
 The optimum reference level is the equivalent connected habitat calculated from the reference-condition habitat quality and permeability rasters. In the reference condition, LUI is set to 0, so habitat quality is equal to open-lowland cover and permeability is not reduced by LUI. The indicator is calculated as current ECH divided by reference ECH.
 
 
 #### 4.2.1 Spatial resolution and validity
 
-<!--# 
-
-Describe the spatial resolution of the reference levels. E.g. is it defined as a fixed value for all areas, or does it vary. Also, at what spatial scale are the reference levels valid? For example, if the reference levels have a regional resolution (varies between regions), it might mean that it is only valid and correct to use for normalising local variable values that are first aggregated to regional scale. However, sometimes the reference levels are insensitive to this and can be used to scale variables at the local (e.g. plot) scale. 
-
- -->
 
 The reference connected-habitat raster is calculated on the same 50-by-50 m grid as the current-condition raster. The reference level is valid after aggregation to the selected accounting unit, because ECH is calculated as the square root of summed connected habitat within that unit. The cell-level current/reference ratio shown later in the document is only a diagnostic map and should not be interpreted as the accounting indicator itself.
 
 ## 5. Uncertainties
 ### 5.1 General uncertainties
-<!--# Describe the main reasons why you might not trust 100% the final value to represent the given ecosystem characteristic for the give ecosystem type. What aspects of this condition metric are most sensitive to subjective decitions? Is the spatial sampling sufficient? Does the choice of modeling framework affect the values? Is the metric relevant do describe ecosystem condition for the give ecosystem type?  -->
+
 
 There are two main sources of uncertainty: uncertainty in the input data and uncertainty stemming from modelling choices. Input uncertainty includes errors in the open-lowland mask, the mountain mask and the land-use-intensity layer, as well as uncertainties introduced by resampling and harmonisation to the 50-by-50 m analysis grid. Modelling uncertainty includes the choice of matrix permeability, the functional relationship between LUI and habitat quality/permeability, the distance-decay parameter and the connectivity model itself [@vanmoorter2021defining]. These choices affect the absolute and relative indicator values.
 
@@ -402,22 +368,20 @@ Quantitative uncertainty is not yet reported. The uncertainties from input data 
 
 ## 6. References
 
-<!--# You can add references manually or use a citation manager and add intext citations as with crossreferencing and hyperlinks. See https://quarto.org/docs/authoring/footnotes-and-citations.html -->
+::: {#refs}
+:::
 
 ## 7. Import and prepare datasets
 
 <!--# All the data import and preparation should be done in this chapter, before the analysis chapter. As a minimum, add code for importing data, and describe or show the data structure. You may also explain certain variables, what they represent, and their distributions -->
 
 ```{r}
-#| echo: false
+#| echo: true
 #| warning: false
 #| message: false
 #| results: 'hide'
 
-library(here)
-library(terra)
 terra::terraOptions(progress = 0)
-library(sf)
 
 write_rasters <- F
 
@@ -454,7 +418,7 @@ The open-lowland extent is derived from open-vegetation within the lowland exten
 
 <!--# Import and prepare the first dataset for analysis. Change the header from Dataset A to the name of the actual dataset. -->
 
-First, habitat quality is only defined within the open-vegetation ecosystem type from the base-map for area accounting (`okosystemtype_1 IN ('Heathland and shrub', 'Sparsely vegetated ecosystems','Grassland')`). The raster represents the proportion of each 50-by-50 m pixel covered by open vegetation (Figure @fig-open-habitat).
+First, habitat quality is only defined within the open-vegetation ecosystem type from the base-map for area accounting (`okosystemtype_1 IN ('Heathland and shrub', 'Sparsely vegetated ecosystems','Grassland')`). The raster represents the proportion of each 50-by-50 m pixel covered by open vegetation (@fig-open-habitat).
 
 ```{r}
 #| label: fig-open-habitat
@@ -463,7 +427,7 @@ First, habitat quality is only defined within the open-vegetation ecosystem type
 #| warning: false
 #| message: false
 
-open_habitat <- focus(rast(here("data/harmonised", "openland_pct_NO.tif")))
+open_habitat <- focus(rast(paste0(server_path, "/harmonised/openland_pct_NO.tif")))
 open_habitat <- ifel(open_habitat>100, 100, open_habitat)
 plot(open_habitat, main="Open habitats")
 ```
@@ -471,7 +435,7 @@ plot(open_habitat, main="Open habitats")
 
 ### 7.2 Mountain vs. open-lowland areas
 
-Open-lowland is mapped open vegetation outside areas classified as mountain, rather than all vegetation below a newly chosen elevation threshold. Figure @fig-mountain-mask shows the binary mountain mask loaded from the harmonised data:
+Open-lowland is mapped open vegetation outside areas classified as mountain, rather than all vegetation below a newly chosen elevation threshold. @fig-mountain-mask shows the binary mountain mask loaded from the harmonised data:
 
 ```{r}
 #| label: fig-mountain-mask
@@ -480,11 +444,11 @@ Open-lowland is mapped open vegetation outside areas classified as mountain, rat
 #| warning: false
 #| message: false
 
-mountain_mask <- focus(rast(here("data/harmonised", "mountain_bin_NO.tif")))
+mountain_mask <- focus(rast(paste0(server_path, "/harmonised/mountain_bin_NO.tif")))
 plot(mountain_mask, main = "Mountain areas")
 ```
 
-We then set mapped open vegetation in mountain cells to zero. The resulting open-lowland extent is shown in Figure @fig-open-lowland:
+We then set mapped open vegetation in mountain cells to zero. The resulting open-lowland extent is shown in @fig-open-lowland:
 
 ```{r}
 #| label: fig-open-lowland
@@ -504,7 +468,7 @@ The resulting open-lowland mask is important because it separates habitat assign
 
 ### 7.3 Land-use intensity
 
-Both habitat quality and permeability are affected by land-use intensity (LUI). The source LUI raster was resampled to the 50-by-50 m raster grid used in this analysis. In the model calculation below, LUI is scaled to a 0-to-1 effect layer (Figure @fig-land-use-intensity).
+Both habitat quality and permeability are affected by land-use intensity (LUI). The source LUI raster was resampled to the 50-by-50 m raster grid used in this analysis. In the model calculation below, LUI is scaled to a 0-to-1 effect layer (@fig-land-use-intensity).
 
 ```{r}
 #| label: fig-land-use-intensity
@@ -513,7 +477,7 @@ Both habitat quality and permeability are affected by land-use intensity (LUI). 
 #| warning: false
 #| message: false
 
-lui <- focus(rast(here("data/harmonised", "LUI_200_NO.tif"))) / 200
+lui <- focus(rast(paste0(server_path, "/harmonised/LUI_200_NO.tif"))) / 200
 plot(lui, main = "Land-use intensity", legend = TRUE)
 ```
 
@@ -527,16 +491,6 @@ We used a spatial resolution of 50-by-50 m aligned with the grid from Statistics
 The spatial accounting units are administrative units: municipalities, counties and the national level for Norway. The same connected-habitat rasters can also be aggregated to other reporting units, provided that the connected-habitat values are summed before taking the square root to calculate ECH.
 
 ## 9. Analyses
-
-<!--# 
-
-Use this header for documenting the analyses. Put code in separate code chunks, and annotate the code in between using normal text (i.e. between the chunks, and try to avoid too many hashed out comments inside the code chunks). Add subheaders as needed. 
-
-Code folding is activated, meaning the code will be hidden by default in the html (one can click to expand it).
-
-Caching is also activated (from the top YAML), meaning that rendering to html will be quicker the second time you do it. This will create a folder inside you project folder (called INDICATORID_cache). Sometimes caching created problems because some operations are not rerun when they should be rerun. Try deleting the cash folder and try again.
-
--->
 
 The analysis consists of five components: (1) computation of the habitat quality, (2) computation of the habitat permeability, (3) computation of the reference conditions, (4) network computation on high-performance cluster, and (5) computation of indicators for different administrative units. We describe these individual steps in detail below.
 
@@ -552,7 +506,7 @@ $$Q_i = F_i \times (1 - LUI_i)$$
 
 where $Q_i$ is the habitat quality in pixel $i$, $F_i$ is the proportion of the pixel covered by open-lowland, and $LUI_i$ is the scaled land-use intensity. This means that a cell must have both open-lowland and sufficiently low LUI to receive high habitat quality.
 
-The resulting current-condition habitat-quality surface is shown in Figure @fig-habitat-quality.
+The resulting current-condition habitat-quality surface is shown in @fig-habitat-quality.
 
 ```{r}
 #| label: fig-habitat-quality
@@ -589,7 +543,7 @@ $$P_i = [(F_i \times (1 - B)) + B] \times (1 - LUI_i)$$
 
 where $P_i$ is the habitat permeability in pixel $i$, $F_i$ is the proportion of the pixel covered by open-lowland, $B$ is the permeability of the matrix, and $LUI_i$ is the scaled land-use intensity.
 
-Figure @fig-habitat-permeability shows the current-condition permeability surface used by the connectivity model.
+@fig-habitat-permeability shows the current-condition permeability surface used by the connectivity model.
 
 ```{r}
 #| label: fig-habitat-permeability
@@ -618,7 +572,7 @@ $$Q_{ref,i} = F_i$$
 
 because LUI = 0 in the reference condition.
 
-Reference-condition habitat quality, with the LUI effect removed, is shown in Figure @fig-reference-quality.
+Reference-condition habitat quality, with the LUI effect removed, is shown in @fig-reference-quality.
 
 ```{r}
 #| label: fig-reference-quality
@@ -641,7 +595,7 @@ $$P_{ref,i} = [(F_i \times (1 - B)) + B]$$
 
 again because LUI = 0.
 
-Figure @fig-reference-permeability shows permeability under the reference condition.
+@fig-reference-permeability shows permeability under the reference condition.
 
 ```{r}
 #| label: fig-reference-permeability
@@ -676,7 +630,7 @@ ConScape uses ecological distance to describe how strongly cells are connected t
 
 $$k(d) = exp(-\alpha \times d)$$
 
-where $k(d)$ is the proximity, or remaining connection strength, at ecological distance $d$, and $\alpha$ controls how quickly connection strength declines with distance (Figure @fig-distance-decay).
+where $k(d)$ is the proximity, or remaining connection strength, at ecological distance $d$, and $\alpha$ controls how quickly connection strength declines with distance (@fig-distance-decay).
 
 ```{r}
 #| label: fig-distance-decay
@@ -701,7 +655,6 @@ We run the equivalent to the following code outside this document on a high-perf
 
 ::: {.callout-note icon="false" collapse="true"}
 ## Computation on HPC
-<!-- You can leave this last part as it is, unless you have a good reason to alter it. -->
 
 
 ```julia
@@ -798,7 +751,7 @@ Connected habitat describes where habitat contributes to the broader connected n
 
 Corridors describe areas that are important for movement between habitat areas. These areas may or may not be high-quality habitat themselves. Their importance comes from their role in linking other parts of the network.
 
-First, load the connected-habitat map (Figure @fig-connected-habitat):
+First, load the connected-habitat map (@fig-connected-habitat):
 
 ```{r}
 #| label: fig-connected-habitat
@@ -807,13 +760,13 @@ First, load the connected-habitat map (Figure @fig-connected-habitat):
 #| warning: false
 #| message: false
 
-func <- focus(rast(here("data/outputs_julia", "openlowland_functionality.tif")))
+func <- focus(rast(paste0(server_path, "/outputs_julia/openlowland_functionality.tif")))
 plot(sqrt(func), col = viridis(100, option = "viridis"), main = "Connected habitat")
 ```
 
 This layer should be interpreted as an indicator of connected open-lowland habitat, when all open-lowland is equal except for the anthropocentric infrastructure footprint.
 
-The corridor output for the open-lowland network is shown in Figure @fig-corridors:
+The corridor output for the open-lowland network is shown in @fig-corridors:
 
 ```{r}
 #| label: fig-corridors
@@ -822,7 +775,7 @@ The corridor output for the open-lowland network is shown in Figure @fig-corrido
 #| warning: false
 #| message: false
 
-corridors <- focus(rast(here("data/outputs_julia", "openlowland_corridors.tif")))
+corridors <- focus(rast(paste0(server_path, "/outputs_julia/openlowland_corridors.tif")))
 plot(corridors, col = viridis(100, option = "magma"), main = "Corridors")
 ```
 
@@ -832,7 +785,7 @@ These maps show where the open-lowland network depends on movement through the l
 
 The reference condition allows the current connectivity output to be expressed as a condition indicator. We calculate this by comparing connected habitat under the current condition with connected habitat under the reference condition.
 
-The connected habitat under the reference condition is shown in Figure @fig-reference-connected:
+The connected habitat under the reference condition is shown in @fig-reference-connected:
 
 ```{r}
 #| label: fig-reference-connected
@@ -841,7 +794,7 @@ The connected habitat under the reference condition is shown in Figure @fig-refe
 #| warning: false
 #| message: false
 
-ref <- focus(rast(here("data/outputs_julia", "openlowland_functionality_ref.tif")))
+ref <- focus(rast(paste0(server_path, "/outputs_julia/openlowland_functionality_ref.tif")))
 plot(sqrt(ref), col = viridis(100, option = "viridis"), main = "Root-transformed reference connected habitat")
 ```
 
@@ -878,7 +831,7 @@ For spatial diagnosis, we map the cell-wise ratio between root-transformed curre
 
 $$I_{cell} = \frac{\sqrt{H_{current}}}{\sqrt{H_{reference}}}$$
 
-The cell-wise ratio is visualised in Figure @fig-cell-ratio. This map is not the ecosystem-accounting indicator itself. The accounting indicator is calculated after aggregating connected habitat across the accounting area. However, the root-transformed ratio is visually closer to the ECH logic than the raw connected-habitat ratio, because ECH is also based on a square-root transformation. The map should therefore be interpreted as a diagnostic layer showing where current connected habitat is low relative to the reference condition, not as a pixel-level ECH indicator.
+The cell-wise ratio is visualised in @fig-cell-ratio. This map is not the ecosystem-accounting indicator itself. The accounting indicator is calculated after aggregating connected habitat across the accounting area. However, the root-transformed ratio is visually closer to the ECH logic than the raw connected-habitat ratio, because ECH is also based on a square-root transformation. The map should therefore be interpreted as a diagnostic layer showing where current connected habitat is low relative to the reference condition, not as a pixel-level ECH indicator.
 
 ```{r}
 #| label: fig-cell-ratio
@@ -921,7 +874,7 @@ conversion_factor <-  (1000/50)*(1000/50)
 ```
 
 
-For the county account, the spatial distribution of the condition indicator is shown in Figure @fig-county-indicator:
+For the county account, the spatial distribution of the condition indicator is shown in @fig-county-indicator:
 
 ```{r}
 #| label: fig-county-indicator
@@ -944,7 +897,7 @@ county_shp$indicator <- sqrt(county_shp$variable_km4/county_shp$ref_km4)
 plot(county_shp["indicator"])
 ```
 
-For the regional account, the spatial distribution of the condition indicator is shown in Figure @fig-region-indicator:
+For the regional account, the spatial distribution of the condition indicator is shown in @fig-region-indicator:
 
 ```{r}
 #| label: fig-region-indicator
@@ -983,14 +936,6 @@ knitr::kable(national_df, digits = 2)
 
 ## 10. Results
 
-<!--# 
-
-Repeat the final results here. Typically this is a map or table of indicator values.
-
-This is typically where people will harvest data from, so make sure to include all relevant output here, but don't clutter this section with too much output either.
-
--->
-
 Load complete Norwegian data, if precomputed:
 
 ```{r}
@@ -1000,17 +945,17 @@ Load complete Norwegian data, if precomputed:
 #| warning: false
 
 if (file.exists(here("data/outputs/", "municipality_account.shp"))){
-  municipality_shp <- sf::st_read(here("data/outputs/", "municipality_account.shp"))
+  municipality_shp <- sf::st_read(here("data/outputs/", "municipality_account.shp"), quiet = TRUE)
   names(municipality_shp)[c(1,11,12,16,17,18)] <- c("objtype", "kommunenummer", "kommunenavn", "variable_km4", "ref_km4", "indicator")
 } 
 
 if (file.exists(here("data/outputs/", "county_account.shp"))){
-  county_shp <- sf::st_read(here("data/outputs/", "county_account.shp"))
+  county_shp <- sf::st_read(here("data/outputs/", "county_account.shp"), quiet = TRUE)
   names(county_shp)[c(1,11,12,16,17,18)] <- c("objtype", "fylkesnummer", "fylkesnavn", "variable_km4", "ref_km4", "indicator")
 } 
 
 if (file.exists(here("data/outputs/", "region_account.shp"))){
-  region_shp <- sf::st_read(here("data/outputs/", "region_account.shp"))
+  region_shp <- sf::st_read(here("data/outputs/", "region_account.shp"), quiet = TRUE)
   names(region_shp)[c(6,7,8)] <- c("variable_km4", "ref_km4", "indicator")
 } 
 
@@ -1113,7 +1058,7 @@ write.csv2(national_df, paste0("data/outputs/", "national_account.csv"), row.nam
 
 
 ```{r exportResults}
-#| eval: true
+#| eval: false
 
 results <- national_df |>
   transmute(
@@ -1140,7 +1085,7 @@ readr::write_csv(
 
 ## 12. Author contributions
 
-<!-- Fill in CReDIT and MeRIT statments to clarify the contributions from individual authors. For MeRIT, see https://www.nature.com/articles/s41467-023-37039-1. For CRedit, see https://credit.niso.org/. You can start with the template structur below, and just delete the rows you dont use.  -->
+<!-- Fill in CReDIT and MeRIT statements to clarify the contributions from individual authors. For MeRIT, see https://www.nature.com/articles/s41467-023-37039-1. For CRedit, see https://credit.niso.org/. You can start with the template structure below, and just delete the rows you dont use.  -->
 
 **CRediT statement**
 
