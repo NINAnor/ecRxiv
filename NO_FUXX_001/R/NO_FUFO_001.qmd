@@ -24,7 +24,7 @@ Ecosystem:
   - T3.2 Seas dry temp shrublands
   - T7.5 Semi-natural old fields
 verbatimEcosystem:
-  - åpen lavland
+  - åpent lavland
 yearAdded: 2026
 yearLastUpdate: 2026
 status: complete # options are complete, incomplete, or deprecated
@@ -126,7 +126,7 @@ here::i_am("R/NO_FUFO_001.qmd")
 #| cache: false
 
 source(here("R/helpers/functions.R"))
-source(here::here("_common.R"))
+source(here("_common.R"))
 ```
 
 
@@ -193,7 +193,7 @@ license_badge()
 ::: 
   
   
-> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID: ", folder_name, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
+> **Recommended citation**: `r paste(auth, " ", year, ". ", name, " (ID: ", id, ") ", "v. ", version, ". ecRxiv: ", url, sep="")`
 
 
 ::: {.callout-tip collapse="true"}
@@ -232,7 +232,7 @@ meta |>
 ## Log
 
 <!--# Update this logg with short messages for each update -->
-- 20.11.2026 Updated vegetation indicator code for open lowlands: modernized code; combining AN, ASO, and GRUK
+- 20.11.2026 - Updated vegetation indicator code for open lowlands: modernized code; combining AN, ASO, and GRUK
 - 30.11.2026 - Published
 :::
   
@@ -406,14 +406,14 @@ wfo_backbone <- read_rds("P:/41201785_okologisk_tilstand_2022_2023/data/WFO_back
 ```
 
 ```{r source_species_dictionary, eval=TRUE}
-source(here("R/helpers//species_dictionary.R"))
+source(here("R/helpers/species_dictionary.R"))
 ```
 
 
 ### 7.2. Dataset B - Trait data
 Import plant functional trait values from Tyler et al. (2021):
 ```{r, eval=FALSE}
-tyler_indicators <- read_rds(paste0(here(), "/data/cache/tyler_indicators.RDS"))
+tyler_indicators <- read_rds(here("data/cache/tyler_indicators.RDS"))
 
 ```
 
@@ -424,7 +424,7 @@ The Swedish plant indicator values dataset published by Tyler et al. (2021) cont
 Import Reference data from NiN:
 ```{r}
 
-nin_sp_ind <- read_rds(paste0(here::here(), "/data/cache/nin_sp_ind.RDS"))
+nin_sp_ind <- read_rds(here("data/cache/nin_sp_ind.RDS"))
 ```
 
 The generalized species lists underlying the ecosystem categorization in NiN (Halvorsen et al. 2020) represent expert-compiled species lists based on empirical evidence from the literature and expert knowledge of the systems and their species. In these lists, every species is assigned an abundance value on a 6-step scale, with each step representing a range for the ‘expected combination of frequency and cover’ of occurrence:
@@ -457,8 +457,8 @@ First, download from  Miljødirektoratet (downloaded spring 2026). Then upload f
 The geodatabase contains several layers; 'ANO_SurveyPoint' contains site and point data including alien plant species cover.
 ```{r, eval = T, echo = T}
 
-ANO_species_ind <- read_rds(paste0(here::here(), "/data/cache/ANO_species_ind.RDS"))
-ano_all <- read_rds(paste0(here::here(), "/data/cache/ano_geo.RDS"))
+ANO_species_ind <- read_rds(here("data/cache/ANO_species_ind.RDS"))
+ano_all <- read_rds(here("data/cache/ano_geo.RDS"))
 
 
 ```
@@ -469,8 +469,8 @@ ano_all <- read_rds(paste0(here::here(), "/data/cache/ano_geo.RDS"))
 Import GRUK data
 ```{r, eval = FALSE, echo = T}
 
-GRUK_species_ind <- read_rds(paste0(here::here(), "/data/cache/GRUK_species_ind.RDS"))
-GRUK_variables <- read_rds(paste0(here::here(), "/data/cache/GRUK_variables.RDS"))
+GRUK_species_ind <- read_rds(here("data/cache/GRUK_species_ind.RDS"))
+GRUK_variables <- read_rds(here("data/cache/GRUK_variables.RDS"))
 
 ```
 
@@ -479,8 +479,8 @@ Import ASO data
 
 ```{r, eval = T, echo = T}
 
-ASO_species_ind <- read_rds(paste0(here::here(), "/data/cache/ASO_species_ind.RDS"))
-ASO_all <- read_rds(paste0(here::here(), "/data/cache/ASO_all.RDS"))
+ASO_species_ind <- read_rds(here("data/cache/ASO_species_ind.RDS"))
+ASO_all <- read_rds(here("data/cache/ASO_all.RDS"))
 
 ```
 
@@ -521,26 +521,26 @@ Spatial unit summary:
 
 
 ```{r spatial_data, warnings = FALSE, eval=FALSE}
-source(here::here("R/helpers/spatial_data.R"))
+source(here("R/helpers/spatial_data.R"))
 
 ```
 
 
 ```{r dataHandling, warning=F, message=F, results='hide', eval = FALSE} 
 # 2.0 Plant indicator data
-source(here::here("R/helpers/cleaning_tyler.R"))
+source(here("R/helpers/cleaning_tyler.R"))
 
 # 2.1 GRUK data
-source(here::here("R/helpers/cleaning_gruk.R"))
+source(here("R/helpers/cleaning_gruk.R"))
 
 # 2.2 ASO
-source(here::here("R/helpers/cleaning_aso.R"))
+source(here("R/helpers/cleaning_aso.R"))
 
 #### 2.3 ANO monitoring data
-source(here::here("R/helpers/cleaning_ano.R"))
+source(here("R/helpers/cleaning_ano.R"))
 
 # 2.4 NiN species data
-source(here::here("R/helpers/cleaning_nin.R"))
+source(here("R/helpers/cleaning_nin.R"))
 
 
 rm(wfo_backbone)
@@ -590,13 +590,13 @@ indBoot.freq
 - the abundance of the re-sampled species may vary (see bootstrap function for details)
 
 ```{r boot2, eval = F}
-source(here::here("R/helpers/bootstrapping.R"))
+source(here("R/helpers/bootstrapping.R"))
 
 ```
 
 ```{r, include = T}
 # Data from cache
-lowland_ref_cov <- read_rds(paste0(here::here(), "/data/cache/lowland_ref_cov.RDS"))
+lowland_ref_cov <- read_rds(here("data/cache/lowland_ref_cov.RDS"))
 ```
 
 ```{r}
@@ -615,7 +615,7 @@ Next, we need to derive scaling values from these bootstrap-lists (the columns) 
 
 
 ```{r scalingValues, attr.output='style="max-height: 300px;"', results='hide'}
-source(here::here("R/helpers/scaling.R"))
+source(here("R/helpers/scaling.R"))
 
 # every NiN-type is represented by one 'generalisert artsliste'
 # some NiN-types are represented by two such species lists
@@ -627,17 +627,17 @@ source(here::here("R/helpers/scaling.R"))
 
 We then merge the cleaned and scaled datasets for the test data.
 ```{r merging datasets, eval=FALSE}
-source(here::here("R/helpers/merge_datasets.R"))
+source(here("R/helpers/merge_datasets.R"))
 
 ```
 
 Below, we load in the merged species and environmental data, alongside the reference data.
 ```{r load in rds files}
 
-regnor <- read_rds(paste0(here::here(), "/data/cache/regnor.RDS"))
-combined_lowlands <- read_rds(paste0(here::here(), "/data/cache/combined_lowlands.RDS"))
-combined_species <- read_rds(paste0(here::here(), "/data/cache/combined_species.RDS"))
-lowland_ref_cov_val <- read_rds(paste0(here::here(), "/data/cache/lowland_ref_cov_val.RDS"))
+regnor <- read_rds(here("data/cache/regnor.RDS"))
+combined_lowlands <- read_rds(here("data/cache/combined_lowlands.RDS"))
+combined_species <- read_rds(here("data/cache/combined_species.RDS"))
+lowland_ref_cov_val <- read_rds(here("data/cache/lowland_ref_cov_val.RDS"))
 
 ```
 
@@ -796,7 +796,7 @@ ec_norm_plot(
   labs(x = "Variabelverdier som persentiler ift. \nbootstrappede referanse verdier",
        y = "Indikatorverdi")
 
-ggsave(here::here("img/norm_plot.png"))
+ggsave(here("img/norm_plot.png"))
 ```
 
 #### Calculating national and regional indices
@@ -877,7 +877,7 @@ gt::gt(NO_FUFO_001_table)
 
 #write.table(
 #    NO_FUFO_001_table,
-#    file = paste0(here(), "/results/NO_FUFO_001_table.txt"),
+#    file = here("results/NO_FUFO_001_table.txt"),
 #    sep = "\t",
 #    row.names = FALSE,
 #    quote = FALSE)
@@ -971,7 +971,7 @@ gt::gt(NO_FUFO_001_boot_table)
 #| eval: false
 NO_FUFO_001_boot_table|>
   write.table(
-    file = paste0(here(), "/results/NO_FUFO_001_boot_table.txt"),
+    file = here("results/NO_FUFO_001_boot_table.txt"),
     sep = "\t",
     row.names = FALSE,
     quote = FALSE)
