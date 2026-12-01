@@ -92,9 +92,17 @@ ui <- navbarPage(
 
 server <- function(input, output, session) {
   shiny::addResourcePath("indicators", file.path(app_dir, "indicators"))
+
+  table_data <- data |>
+  dplyr::select(!c(html_file_rel, url, html_file_abs, file)) |>
+  dplyr::mutate(
+    across(c(ECT, continent, country, 'verbatim ecosystem'), as.factor)
+  )
+
+
+
   output$indicatorTable <- DT::renderDT(
-    data |>
-      dplyr::select(!c(html_file_rel, url,html_file_abs, file)),
+    table_data,
     selection = "single",
     rownames = FALSE,
     filter = "top",
