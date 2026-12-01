@@ -89,11 +89,9 @@ create_metadata_table <- function(path) {
     
     indicator_folder <- basename(dirname(dirname(qmd_path)))
     
-    html_file_rel <- file.path(
-      "indicators",
-      indicator_folder,
-      "R",
-      paste0(indicator_folder, ".html")
+    html_file_rel <- substring(
+      html_file_abs,
+      nchar(app_dir) + 2L
     )
     
     # --- Create one row per indicatorID ---
