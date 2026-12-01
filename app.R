@@ -11,7 +11,8 @@ link_gh <- tags$a(
 
 
 data <- App_data
-#tags$head(tags$link(rel="shortcut icon", href="www/favicon.png")),
+tags$head(tags$link(rel="shortcut icon", 
+  type = "image/png", href="favicon.png"))
 
 ui <- navbarPage(
 
